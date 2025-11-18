@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerable App - Lab XSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Vulnerable Social App</h1>
+            <p class="subtitle">XSS Practice Laboratory</p>
+        </header>
+
+        <!-- Login Section -->
+        <div id="login-section" class="section">
+            <h2>Sign In</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+            <div class="info-box">
+                <strong>Available users:</strong><br>
+                admin:admin123<br>
+                usuario:pass123
+            </div>
+        </div>
+
+        <!-- Main Section (hidden until login) -->
+        <div id="app-section" class="section hidden">
+            <div class="user-info">
+                <span>Welcome, <strong id="current-user"></strong>!</span>
+                <button id="logout-btn">Logout</button>
+            </div>
+
+            <!-- Navigation tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="comments">Comments</button>
+                <button class="tab-btn" data-tab="search">Search</button>
+                <button class="tab-btn" data-tab="profile">Profile</button>
+                <button class="tab-btn" data-tab="users">Users</button>
+            </div>
+
+            <!-- Tab: Comentarios (STORED XSS) -->
+            <div id="comments-tab" class="tab-content active">
+                <h3>Public Comments</h3>
+                <div class="vulnerability-note">
+                    <strong>STORED XSS:</strong> Comments are not sanitized
+                </div>
+                <form id="comment-form">
+                    <textarea id="comment-input" placeholder="Write a comment..." rows="3"></textarea>
+                    <button type="submit">Post Comment</button>
+                </form>
+                <div id="comments-list"></div>
+            </div>
+
+            <!-- Tab: Búsqueda (REFLECTED XSS) -->
+            <div id="search-tab" class="tab-content">
+                <h3>Search Users</h3>
+                <div class="vulnerability-note">
+                    <strong>REFLECTED XSS:</strong> Search results are not sanitized
+                </div>
+                <form id="search-form">
+                    <input type="text" id="search-input" placeholder="Search...">
+                    <button type="submit">Search</button>
+                </form>
+                <div id="search-results"></div>
+            </div>
+
+            <!-- Tab: Perfil (STORED XSS) -->
+            <div id="profile-tab" class="tab-content">
+                <h3>My Profile</h3>
+                <div class="vulnerability-note">
+                    <strong>STORED XSS:</strong> Biography is not sanitized
+                </div>
+                <form id="profile-form">
+                    <label>Biography:</label>
+                    <textarea id="bio-input" rows="4"></textarea>
+                    <button type="submit">Update Profile</button>
+                </form>
+                <div id="profile-display"></div>
+            </div>
+
+            <!-- Tab: Users (VIEW OTHER PROFILES - STORED XSS) -->
+            <div id="users-tab" class="tab-content">
+                <h3>Users Directory</h3>
+                <div class="vulnerability-note">
+                    <strong>STORED XSS:</strong> User biographies are not sanitized. Click on a user to view their profile.
+                </div>
+                <div id="users-list"></div>
+                <div id="selected-user-profile"></div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>This application is <strong>INTENTIONALLY VULNERABLE</strong> for educational purposes only</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
