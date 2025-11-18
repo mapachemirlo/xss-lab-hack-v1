@@ -12,10 +12,29 @@ This is a collection of XSS payloads ready to copy and paste in the laboratory.
 
 ---
 
-## Important Note
+## ⚠️ CRITICAL: `<script>` Tags Don't Work Here!
 
-**`<script>` tags DO NOT work when inserted via `innerHTML`** (which is how this lab works).
-You must use **event handlers** like `onerror`, `onload`, `onfocus`, etc.
+**THIS LAB USES `innerHTML` TO RENDER USER INPUT.**
+
+Modern browsers **BLOCK** `<script>` tag execution when inserted via `innerHTML` for security reasons.
+
+### ❌ What DOESN'T Work:
+```html
+<script>alert(1)</script>
+<script>fetch(...)</script>
+<script src="..."></script>
+```
+
+### ✅ What WORKS:
+**Event handlers** like `onerror`, `onload`, `onfocus`, `ontoggle`, etc.
+
+```html
+<img src=x onerror=alert(1)>          ✓
+<iframe src=javascript:alert(1)>      ✓
+<input autofocus onfocus=alert(1)>    ✓
+```
+
+**If your payload doesn't work, make sure you're NOT using `<script>` tags!**
 
 ---
 
